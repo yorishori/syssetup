@@ -93,9 +93,7 @@ exec wl-paste --type image --watch cliphist store
 # Run the shell (`-n` to load duplicates when resetting sway) 
 exec_always qs -n
 
-# Dwindle behaviour
-exec_always swaymsg -m -t subscribe '["window"]' | jq --unbuffered -r 'select(.change=="focus" or .change=="new") | .container | select(.type=="con" and .fullscreen_mode==0) | if .rect.width > .rect.height then "splith" else "splitv" end' | while read -r d; do swaymsg "$d" >/dev/null; done
-
+exec_always autotiling
 # ── 6. Keys ─────────────────────────────────────────────────────────────────
 
 # Shell panels
@@ -182,6 +180,7 @@ bindsym $mod+Shift+6 move container to workspace number 6; workspace number 6
 bindsym $mod+Shift+7 move container to workspace number 7; workspace number 7
 # Back to the previous workspace
 bindsym $mod+Tab workspace back_and_forth
+bindsym Alt+Tab workspace back_and_forth
 
 # Sway itself
 bindsym $mod+Shift+c reload
