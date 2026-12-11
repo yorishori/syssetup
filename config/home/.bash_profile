@@ -32,12 +32,16 @@
  export NVD_BACKEND=direct
  export GBM_BACKEND=nvidia-drm
  export __GLX_VENDOR_LIBRARY_NAME=nvidia
+ export __GL_SHADER_DISK_CACHE_SIZE=12000000000
+ export __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1
  export LIBVA_DRIVER_NAME=nvidia
- export WLR_NO_HARDWARE_CURSORS=1
+ # Uncomment if cursor disappears
+ #export WLR_NO_HARDWARE_CURSORS=1
+
  # ls -l /dev/dri/by-path/; resolved to cardN since wlroots splits on ':'
  export WLR_DRM_DEVICES=$(readlink -f /dev/dri/by-path/pci-0000:01:00.0-card)
- # Uncomment if things don't look right
- # export WLR_RENDERER=vulkan
+ # Comment if things don't look right
+ export WLR_RENDERER=vulkan
 
  if [[ -z $WAYLAND_DISPLAY && -z $DISPLAY && $XDG_VTNR -eq 1 ]]; then
     exec sway --unsupported-gpu
